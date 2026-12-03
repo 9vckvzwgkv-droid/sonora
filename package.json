@@ -1,0 +1,23 @@
+{
+  "name": "sonora-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Studio musical web installable pour jouer, composer et apprendre.",
+  "scripts": {
+    "test": "npm run test:samples && npm run test:harmony && npm run test:game && npm run test:security && npm run test:pwa && npm run test:relay && npm run test:capture",
+    "test:samples": "node tests/test-sample-bank.mjs",
+    "test:harmony": "node tests/test-chord-data.mjs",
+    "test:game": "node tests/test-rhythm-game.mjs",
+    "test:security": "python3 tests/test-host-security.py",
+    "test:pwa": "node tests/test-pwa.mjs",
+    "test:relay": "python3 tests/test-local-host.py",
+    "test:capture": "node tests/capture-site.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

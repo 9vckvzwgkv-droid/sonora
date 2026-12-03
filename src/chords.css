@@ -1,0 +1,84 @@
+.instrument-stage {
+  --stage-accent: #f29c62;
+  --stage-glow: #f29c6220;
+  background: radial-gradient(ellipse at 52% 91%, var(--stage-glow), transparent 49%), linear-gradient(145deg, #191a1e, #151619 78%);
+  transition: background 280ms ease;
+}
+.instrument-stage[data-instrument="guitar"] { --stage-accent: #79d8b7; --stage-glow: #28664d38; }
+.instrument-stage[data-instrument="drums"] { --stage-accent: #e8bd78; --stage-glow: #8a592c35; }
+.instrument-stage[data-instrument="synth"] { --stage-accent: #9ab5f4; --stage-glow: #3a4e8d38; }
+.instrument-stage[data-instrument="bass"] { --stage-accent: #c7df76; --stage-glow: #53652a38; }
+.instrument-stage[data-instrument] .stage-heading h1 span { color: var(--stage-accent); }
+.instrument-stage[data-instrument] .playing-indicator.active { background: var(--stage-accent); box-shadow: 0 0 9px var(--stage-accent); }
+.instrument-stage[data-instrument] .piano-white-key.chord-flash {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--stage-accent) 46%, white), var(--stage-accent));
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--stage-accent) 70%, black), 0 0 18px color-mix(in srgb, var(--stage-accent) 50%, transparent);
+  transform: translateY(2px);
+}
+.instrument-stage[data-instrument] .piano-black-key.chord-flash {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--stage-accent) 45%, white), color-mix(in srgb, var(--stage-accent) 78%, black));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--stage-accent) 56%, transparent);
+}
+.instrument-stage[data-instrument="guitar"] .guitar-fret.chord-flash {
+  background: linear-gradient(180deg, #b9ffe377, #66d8b188);
+  box-shadow: inset 0 0 14px #72f1c699;
+}
+.instrument-stage[data-instrument="guitar"] .guitar-fret.is-active {
+  background: linear-gradient(180deg, #b9ffe377, #66d8b188);
+  box-shadow: inset 0 0 14px #72f1c699;
+}
+.instrument-stage[data-instrument="drums"] .drum-pad.is-active {
+  border-color: var(--stage-accent);
+  box-shadow: 0 0 21px color-mix(in srgb, var(--stage-accent) 48%, transparent), inset 0 1px #fff8, inset 0 -7px 12px #0005;
+}
+.chord-strip {
+  display: grid;
+  grid-template-columns: 67px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin: 8px 6px 0;
+}
+.chord-strip-heading { display: flex; flex-direction: column; gap: 3px; white-space: nowrap; }
+.chord-strip-heading span { color: #a4a1a0; font: 7px var(--mono); letter-spacing: .8px; }
+.chord-strip-heading small { color: #6f7179; font: 7px var(--sans); }
+.chord-button-list { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.chord-button {
+  min-width: 0;
+  height: 33px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 5px;
+  border: 1px solid #383940;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #25262b, #1d1e23);
+  color: #e6e1dc;
+  transition: border-color .16s, background .16s, box-shadow .16s, transform .16s;
+}
+.chord-button strong { font: 650 9px var(--display); }
+.chord-button small { color: #85858d; font: 6px var(--mono); text-transform: uppercase; }
+.chord-button kbd { padding: 1px 3px; color: #74767e; font-size: 6px; }
+.chord-button:hover,
+.chord-button.is-playing {
+  border-color: color-mix(in srgb, var(--stage-accent) 70%, #383940);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--stage-accent) 23%, #25262b), #202126);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--stage-accent) 24%, transparent), inset 0 1px #ffffff12;
+  transform: translateY(-1px);
+}
+.chord-button.is-playing strong { color: var(--stage-accent); }
+.chord-button:focus-visible { outline: 2px solid var(--stage-accent); outline-offset: 2px; }
+@media (max-width: 680px) {
+  .chord-strip { grid-template-columns: 48px minmax(0, 1fr); gap: 4px; margin: 6px 3px 0; }
+  .chord-strip-heading span { font-size: 6px; letter-spacing: .35px; }
+  .chord-strip-heading small { font-size: 6px; }
+  .chord-button-list { gap: 3px; }
+  .chord-button { height: 29px; flex-direction: column; gap: 0; padding: 1px; border-radius: 4px; }
+  .chord-button strong { font-size: 8px; line-height: 1.1; }
+  .chord-button small { font-size: 5px; line-height: 1; }
+  .chord-button kbd { display: none; }
+}
+@media (max-width: 680px) and (orientation: landscape) {
+  .chord-strip { margin-top: 4px; }
+  .chord-button { height: 26px; }
+}

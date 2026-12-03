@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0F1115" />
+    <meta name="application-name" content="Sonora" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Sonora" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Un studio musical professionnel et un salon arcade pour jouer, composer et relever des défis." />
+    <title>Sonora — Studio & salon arcade</title>
+    <script>if (window.location.protocol === "file:") document.documentElement.classList.add("file-protocol");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/sonora-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="./assets/icons/sonora-192.png" />
+    <link rel="stylesheet" href="./styles.css?v=studio-arcade-5" />
+    <link rel="stylesheet" href="./src/chords.css?v=1" />
+    <script type="module" src="./src/main.js?v=studio-arcade-5"></script>
+  </head>
+  <body>
+    <section class="file-mode-notice" id="file-mode-notice" role="alert" aria-labelledby="file-mode-title">
+      <div class="file-mode-card">
+        <span class="eyebrow">SONORA · DÉMARRAGE SAFARI</span>
+        <h1 id="file-mode-title">Ouvre Sonora avec son lanceur</h1>
+        <p>Safari affiche bien cette page, mais bloque le chargement du moteur quand <code>index.html</code> est ouvert directement.</p>
+        <p>Dans le dossier Sonora, double-clique sur <strong>Ouvrir Sonora.command</strong>. Le lanceur ouvrira le studio dans Safari et ses commandes répondront.</p>
+        <span class="file-mode-hint">Le premier clic sur « Activer le studio » reste nécessaire pour autoriser le son.</span>
+      </div>
+    </section>
+    <div class="app-shell" data-view="studio">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Sonora, accueil">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>sonora<span class="brand-period">.</span></span>
+        </a>
+        <span class="topbar-divider"></span>
+        <div class="project-name-wrap">
+          <input id="project-name" class="project-name" value="Nouvelle session" aria-label="Nom du projet" maxlength="48" />
+          <span class="project-saved"><span class="saved-dot"></span><span id="save-state">Enregistré</span></span>
+        </div>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <button type="button" class="site-nav-button active" id="nav-studio" data-view="studio" aria-label="Ouvrir le studio musical" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15V9m4 8V5m4 11V8m4 8V3m3 13v-6"/></svg><span>Studio</span></button>
+          <button type="button" class="site-nav-button" id="nav-mini-games" data-view="games" aria-label="Ouvrir le salon arcade et les mini-jeux" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 7.5h8a3.5 3.5 0 0 1 3.4 4.3l-.5 2a2 2 0 0 1-3.2 1.1l-1.6-1.2H7.9l-1.6 1.2a2 2 0 0 1-3.2-1.1l-.5-2A3.5 3.5 0 0 1 6 7.5Z"/><path d="M6.5 9.5v4m-2-2h4m5-1h.01m2 2h.01"/></svg><span>Salon arcade</span></button>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" class="button button-quiet" id="save-button" title="Enregistrer le projet" aria-label="Enregistrer le projet">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h10l2.5 2.5v10.5H3.5V3.5H4Z"/><path d="M6.5 3.5v5h7v-5M6.5 16v-5h7v5"/></svg>
+            <span>Enregistrer</span>
+          </button>
+          <button type="button" class="button button-outline" id="share-button" title="Copier un lien de partage" aria-label="Copier un lien de partage">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.2 11.8 11.8 8.2M6.5 13.5l-1 1a3 3 0 0 1-4.2-4.2l3-3a3 3 0 0 1 4.2 0M13.5 6.5l1-1a3 3 0 0 1 4.2 4.2l-3 3a3 3 0 0 1-4.2 0" transform="translate(1 1) scale(.9)"/></svg>
+            <span>Partager</span>
+          </button>
+          <button type="button" class="button button-outline" id="export-mp3-button" title="Exporter un MP3 à 192 kb/s" aria-label="Exporter la création en MP3">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10v1m3-4v7m3-10v13m3-10v7m3-4v1"/></svg>
+            <span>Exporter MP3</span>
+          </button>
+          <button type="button" class="button button-primary" id="export-button" title="Exporter un fichier WAV" aria-label="Exporter la création en WAV">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10m0 0 3.5-3.5M10 12.5 6.5 9M3.5 13v3.5h13V13"/></svg>
+            <span>Exporter WAV</span>
+          </button>
+          <button type="button" class="icon-button mobile-menu-button" id="mobile-menu" aria-label="Ouvrir le menu Sonora" title="Menu Sonora" aria-expanded="false" aria-controls="app-menu-panel">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <button type="button" class="app-menu-backdrop hidden" id="app-menu-backdrop" aria-label="Fermer le menu"></button>
+      <aside class="app-menu-panel" id="app-menu-panel" aria-label="Menu Sonora" aria-hidden="true" inert>
+        <div class="app-menu-topline">
+          <a class="brand" href="#" aria-label="Sonora, accueil"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>sonora<span class="brand-period">.</span></span></a>
+          <button type="button" class="icon-button app-menu-close" id="app-menu-close" aria-label="Fermer le menu">×</button>
+        </div>
+        <div class="app-menu-home" id="app-menu-home">
+          <div class="app-menu-welcome"><span class="eyebrow">TON ESPACE CRÉATIF</span><strong>Qu’est-ce qu’on fait ?</strong><small>Reprends une session ou explore Sonora.</small></div>
+          <nav class="app-menu-links" aria-label="Accès rapides">
+            <button type="button" class="app-menu-link" data-menu-view="studio"><span class="app-menu-icon">♫</span><span><b>Le studio</b><small>Créer et jouer en direct</small></span><i>›</i></button>
+            <button type="button" class="app-menu-link" data-menu-page="library"><span class="app-menu-icon">▤</span><span><b>Mes créations</b><small>Morceaux enregistrés sur cet appareil</small></span><i>›</i></button>
+            <button type="button" class="app-menu-link" data-menu-view="games"><span class="app-menu-icon menu-icon-game">✦</span><span><b>Mini-jeux</b><small>Jouer les mélodies à ton rythme</small></span><i>›</i></button>
+            <button type="button" class="app-menu-link" data-menu-page="scores"><span class="app-menu-icon menu-icon-score">★</span><span><b>Mes notes</b><small>Records, précision et combos</small></span><i>›</i></button>
+            <button type="button" class="app-menu-link" data-menu-page="badges"><span class="app-menu-icon menu-icon-badge">✦</span><span><b>Mes badges</b><small>Défis terminés et instruments maîtrisés</small></span><i>›</i></button>
+            <button type="button" class="app-menu-link" id="menu-open-settings"><span class="app-menu-icon">⚙</span><span><b>Réglages audio</b><small>Volume, effets et balance</small></span><i>›</i></button>
+            <button type="button" class="app-menu-link" id="menu-install-app"><span class="app-menu-icon menu-icon-install">↗</span><span><b>Installer Sonora</b><small>Ajouter l’app à l’écran d’accueil</small></span><i>›</i></button>
+          </nav>
+          <div class="app-menu-future"><div class="app-menu-section-heading"><span>À DÉCOUVRIR ENSUITE</span><small>EN PRÉPARATION</small></div>
+            <div class="app-menu-upcoming"><span>◉</span><div><b>Bibliothèque de sons</b><small>Choisis tes pianos, guitares et kits</small></div><em>Bientôt</em></div>
+            <div class="app-menu-upcoming"><span>↗</span><div><b>Jam à plusieurs</b><small>Joue en direct avec tes amis</small></div><em>Bientôt</em></div>
+            <div class="app-menu-upcoming"><span>⌘</span><div><b>Parcours & défis</b><small>Apprends un instrument étape par étape</small></div><em>Bientôt</em></div>
+          </div>
+          <div class="app-menu-footer"><span class="menu-status-dot"></span><span>Projets gardés sur cet appareil</span><kbd>ÉCHAP</kbd></div>
+        </div>
+        <section class="app-menu-subpage hidden" id="app-menu-library" aria-labelledby="app-menu-library-title">
+          <button type="button" class="app-menu-back" data-menu-back>← Menu</button>
+          <span class="eyebrow">TA BIBLIOTHÈQUE</span><h2 id="app-menu-library-title">Mes créations</h2>
+          <p>Les sessions que tu enregistres restent privées sur cet appareil.</p>
+          <div class="app-menu-library-list" id="saved-project-list"></div>
+          <button type="button" class="button button-primary app-menu-save-current" id="menu-save-project">＋ Enregistrer la session actuelle</button>
+          <small class="app-menu-storage-note">L’enregistrement automatique protège aussi ta session en cours.</small>
+        </section>
+        <section class="app-menu-subpage hidden" id="app-menu-scores" aria-labelledby="app-menu-scores-title">
+          <button type="button" class="app-menu-back" data-menu-back>← Menu</button>
+          <span class="eyebrow">TES MEILLEURS ESSAIS</span><h2 id="app-menu-scores-title">Mes notes</h2>
+          <p>Records conservés localement, morceau par morceau.</p>
+          <div class="app-menu-score-list" id="saved-score-list"></div>
+          <button type="button" class="button button-outline app-menu-play-games" data-menu-view="games">Jouer un mini-jeu <span>↗</span></button>
+        </section>
+        <section class="app-menu-subpage hidden" id="app-menu-badges" aria-labelledby="app-menu-badges-title">
+          <button type="button" class="app-menu-back" data-menu-back>← Menu</button>
+          <span class="eyebrow">TES MISSIONS SONORA</span><h2 id="app-menu-badges-title">Badges & missions</h2>
+          <p>Une progression claire pour explorer les instruments, composer et maîtriser les défis arcade. Tes réussites restent sur cet appareil.</p>
+          <div class="badge-overview" id="badge-overview" aria-live="polite"></div>
+          <h3 class="badge-section-title">Missions de création et d’arcade</h3>
+          <div class="mission-list" id="mission-list"></div>
+          <h3 class="badge-section-title">Maîtrise des instruments</h3>
+          <div class="app-menu-badge-list" id="saved-badge-list"></div>
+        </section>
+      </aside>
+
+      <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-dialog-title">
+        <button type="button" class="icon-button install-dialog-close" id="install-dialog-close" aria-label="Fermer">×</button>
+        <span class="brand-mark install-brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="eyebrow">SONORA · TON STUDIO PARTOUT</span>
+        <h2 id="install-dialog-title">Installe Sonora</h2>
+        <p id="install-instructions"></p>
+        <button type="button" class="button button-primary install-confirm hidden" id="install-confirm">Installer l’application</button>
+        <small class="install-dialog-note" id="install-dialog-note">Tes projets restent enregistrés sur cet appareil.</small>
+      </dialog>
+
+      <main class="studio" id="studio-view">
+        <div class="audio-gate" id="audio-gate">
+          <div class="audio-gate-card">
+            <span class="eyebrow">VOTRE STUDIO VOUS ATTEND</span>
+            <h2>Prêt à faire du son ?</h2>
+            <p>Un premier clic est nécessaire pour activer le son. Le studio est déjà prêt pendant ce temps.</p>
+            <button type="button" id="activate-audio" class="button button-primary gate-button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4.5 9 5.5-9 5.5z"/></svg> Activer le studio</button>
+          </div>
+        </div>
+        <section class="transport" aria-label="Transport du morceau">
+          <div class="transport-left">
+            <button type="button" class="transport-button play-button" id="play-button" aria-label="Lire · Espace" title="Lire la boucle · Espace">
+              <svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4.5 9 5.5-9 5.5z"/></svg>
+              <svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11m7-11v11"/></svg>
+            </button>
+            <button type="button" class="transport-button" id="stop-button" aria-label="Arrêter" title="Arrêter">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1"/></svg>
+            </button>
+            <button type="button" class="record-button" id="record-button" aria-label="Enregistrer une performance" title="Activer l'enregistrement"><span class="record-dot"></span><span>REC</span></button>
+            <span class="transport-separator"></span>
+            <button type="button" class="icon-button" id="restart-button" aria-label="Revenir au début" title="Revenir au début">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 4.5v11M15 5l-8 5 8 5z"/></svg>
+            </button>
+          </div>
+          <div class="transport-position"><span class="position-label">MESURE</span><strong id="bar-position">01</strong><span class="position-slash">/</span><span id="bar-total">01</span><span class="position-beat" id="beat-position">· 1.1</span></div>
+          <div class="transport-right">
+            <button type="button" class="metronome-button" id="metronome-button" aria-pressed="false" title="Activer le métronome">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 3-5 14h10L10 3Z"/><path d="m10 7-2 6m2-3 3-2"/></svg>
+              <span>Métronome</span>
+              <span class="toggle"><i></i></span>
+            </button>
+            <span class="transport-separator"></span>
+            <div class="tempo-control">
+              <span class="control-label">TEMPO</span>
+              <input id="tempo-input" type="number" min="40" max="240" value="112" aria-label="Tempo en battements par minute" />
+              <span class="tempo-unit">BPM</span>
+              <button type="button" class="tempo-arrow" id="tempo-down" aria-label="Baisser le tempo">−</button>
+              <button type="button" class="tempo-arrow" id="tempo-up" aria-label="Augmenter le tempo">+</button>
+            </div>
+            <button type="button" class="time-signature" aria-label="Signature rythmique quatre temps sur quatre">4/4 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
+          </div>
+        </section>
+
+        <div class="workspace">
+          <aside class="instrument-rail" aria-label="Instruments">
+            <div class="rail-heading"><span>INSTRUMENTS</span><button type="button" class="tiny-add" id="add-instrument" aria-label="Ajouter une piste instrumentale" title="Ajouter une piste à la mesure sélectionnée" aria-haspopup="dialog" aria-controls="instrument-picker">+</button></div>
+            <dialog class="instrument-picker" id="instrument-picker" aria-labelledby="instrument-picker-title">
+              <div class="instrument-picker-heading"><span class="eyebrow">PISTE · MESURE <b id="instrument-picker-bar">01</b></span><button class="icon-button" id="close-instrument-picker" type="button" aria-label="Fermer">×</button></div>
+              <h2 id="instrument-picker-title">Ajouter un instrument</h2>
+              <p>Active sa piste sur la mesure sélectionnée.</p>
+              <div class="instrument-picker-list">
+                <button type="button" data-add-instrument="piano">Piano <span>Clavier · mélodie</span></button>
+                <button type="button" data-add-instrument="guitar">Guitare <span>Cordes · mélodie</span></button>
+                <button type="button" data-add-instrument="drums">Batterie <span>Pads · rythme</span></button>
+                <button type="button" data-add-instrument="synth">Synthé <span>Clavier · mélodie</span></button>
+                <button type="button" data-add-instrument="bass">Basse <span>Manche · 4 cordes</span></button>
+                <button type="button" data-add-instrument="ukulele">Ukulélé <span>Quatre cordes · accords</span></button>
+                <button type="button" data-add-instrument="accordion">Accordéon <span>Boutons · accords</span></button>
+              </div>
+            </dialog>
+            <button type="button" class="instrument-item active" data-instrument="piano" aria-pressed="true">
+              <span class="instrument-icon piano-icon"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="M7 4.5v7m4-7v7m4-7v7M5 11.5v6m4-6v6m4-6v6m4-6v6"/><path d="M7 4.5h2v4H7zm4 0h2v4h-2zm4 0h2v4h-2z" class="key-black"/></svg></span>
+              <span class="instrument-copy"><strong>Piano</strong><small>Touches · C4 — C6</small></span>
+              <span class="instrument-status"></span>
+            </button>
+            <button type="button" class="instrument-item" data-instrument="guitar" aria-pressed="false">
+              <span class="instrument-icon guitar-icon"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M13.5 3.5a3 3 0 0 0-3.1 3.1l-6.1 6.1a3.3 3.3 0 1 0 4.7 4.7l6.1-6.1a3 3 0 0 0 3.1-3.1l-2.1 2.1-2.6-.5-.5-2.6 2.1-2.1a3 3 0 0 0-1.6-.5Z"/><path d="m6.2 15.8 9.2-9.2"/></svg></span>
+              <span class="instrument-copy"><strong>Guitare</strong><small>Électrique · Clean</small></span>
+              <span class="instrument-status"></span>
+            </button>
+            <button type="button" class="instrument-item" data-instrument="drums" aria-pressed="false">
+              <span class="instrument-icon drums-icon"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3.5 9.5h15l-1 8h-13l-1-8Z"/><path d="M4 7.5c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3Z"/><path d="M7 9.5v8m8-8v8"/></svg></span>
+              <span class="instrument-copy"><strong>Batterie</strong><small>Kit · Studio</small></span>
+              <span class="instrument-status"></span>
+            </button>
+            <button type="button" class="instrument-item" data-instrument="synth" aria-pressed="false">
+              <span class="instrument-icon synth-icon"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 15c2.4 0 2.4-8 4.8-8s2.4 8 4.8 8 2.4-8 4.8-8H19"/><path d="M3 18h16M3 4h16"/></svg></span>
+              <span class="instrument-copy"><strong>Synthé</strong><small>Analog · Warm</small></span>
+              <span class="instrument-status"></span>
+            </button>
+
+            <button type="button" class="instrument-item" data-instrument="bass" aria-pressed="false">
+              <span class="instrument-icon bass-icon"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 5.5v11m4-11v11m4-11v11m4-11v11M2.5 8h17m-17 6h17"/><circle cx="5" cy="4" r="1"/><circle cx="17" cy="18" r="1"/></svg></span>
+              <span class="instrument-copy"><strong>Basse</strong><small>Round · Sub</small></span>
+              <span class="instrument-status"></span>
+            </button>
+            <button type="button" class="instrument-item" data-instrument="ukulele" aria-pressed="false">
+              <span class="instrument-icon ukulele-icon"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M13.2 4.2a3.1 3.1 0 0 0-3.1 3.1l-5.3 5.3a3.2 3.2 0 1 0 4.5 4.5l5.3-5.3a3.1 3.1 0 0 0 3.1-3.1l-2.2 2.2-2.5-.5-.5-2.5 2.2-2.2a3.1 3.1 0 0 0-1.5-.5Z"/><circle cx="7" cy="15" r="1.3"/><path d="m6 15 9-9"/></svg></span>
+              <span class="instrument-copy"><strong>Ukulélé</strong><small>Quatre cordes · Ténor</small></span>
+              <span class="instrument-status"></span>
+            </button>
+            <button type="button" class="instrument-item" data-instrument="accordion" aria-pressed="false">
+              <span class="instrument-icon accordion-icon"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 5.5h5v11H4zm9 0h5v11h-5zM9 6.5l4-1v11l-4-1"/><circle cx="6.5" cy="8" r=".65"/><circle cx="6.5" cy="11" r=".65"/><circle cx="6.5" cy="14" r=".65"/><circle cx="15.5" cy="8" r=".65"/><circle cx="15.5" cy="11" r=".65"/><circle cx="15.5" cy="14" r=".65"/></svg></span>
+              <span class="instrument-copy"><strong>Accordéon</strong><small>Boutons · Accordéoniste</small></span>
+              <span class="instrument-status"></span>
+            </button>
+            <div class="rail-spacer"></div>
+            <div class="rail-bottom-note"><span class="keyboard-hint-icon">⌘</span><span>Raccourcis clavier<br /><kbd>A W S E D F T G Y H U J K</kbd></span></div>
+          </aside>
+
+          <section class="center-column">
+            <div class="instrument-stage">
+              <div class="stage-heading">
+                <div>
+                  <div class="eyebrow" id="stage-eyebrow">INSTRUMENT · 01</div>
+                  <h1 id="stage-title">Piano <span>Studio</span></h1>
+                </div>
+                <div class="stage-tools">
+                  <button type="button" class="chip-button" id="octave-down" aria-label="Octave inférieure">−</button>
+                  <span class="octave-label" id="octave-label">C4 — C5</span>
+                  <button type="button" class="chip-button" id="octave-up" aria-label="Octave supérieure">+</button>
+                  <button type="button" class="chip-button full-keyboard-toggle" id="full-keyboard-toggle" aria-pressed="false" title="Afficher les 88 touches">88 touches</button>
+                  <span class="stage-tool-divider"></span>
+                  <button type="button" class="icon-button keyboard-toggle active" id="keyboard-toggle" title="Clavier de l'ordinateur activé" aria-pressed="true">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="1.5"/><path d="M5 7h.5m2.5 0h.5m2.5 0h.5m2.5 0h.5M5 10h.5m2.5 0h.5m2.5 0h.5m2.5 0h.5M6 13h8"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="playing-readout"><span class="playing-indicator"></span><span id="playing-readout">Prêt à jouer</span><span class="readout-spacer"></span><span class="sound-chip"><span class="sound-chip-dot"></span><span id="sound-name">Grand Piano</span></span></div>
+
+              <div class="piano-panel" id="piano-panel">
+                <div class="keyboard-viewport" id="keyboard-viewport">
+                  <div class="piano-keyboard" id="piano-keyboard" aria-label="Clavier de piano virtuel"></div>
+                </div>
+                <div class="chord-strip" id="chord-strip" aria-label="Accords rapides en Do majeur">
+                </div>
+                <div class="keyboard-footer"><span class="keyboard-help">Clavier de piano · 2 octaves</span><span class="orientation-tip">Le clavier complet défile horizontalement</span><span>VÉLOCITÉ <b>78%</b></span></div>
+              </div>
+
+              <div class="drum-panel hidden" id="drum-panel">
+                <div class="drum-pad-grid">
+                  <button type="button" class="drum-pad pad-crash" data-drum="crash"><span class="pad-letter">F</span><span class="pad-name">CYMBALE</span><strong>Crash</strong><span class="pad-led"></span></button>
+                  <button type="button" class="drum-pad pad-hat" data-drum="hat"><span class="pad-letter">E</span><span class="pad-name">CHARLESTON</span><strong>Hi-hat</strong><span class="pad-led"></span></button>
+                  <button type="button" class="drum-pad pad-ride" data-drum="ride"><span class="pad-letter">G</span><span class="pad-name">CYMBALE RIDE</span><strong>Ride</strong><span class="pad-led"></span></button>
+                  <button type="button" class="drum-pad pad-tom-high" data-drum="tomHigh"><span class="pad-letter">A</span><span class="pad-name">TOM AIGU</span><strong>Tom 1</strong><span class="pad-led"></span></button>
+                  <button type="button" class="drum-pad pad-snare" data-drum="snare"><span class="pad-letter">W</span><span class="pad-name">CAISSE CLAIRE</span><strong>Snare</strong><span class="pad-led"></span></button>
+                  <button type="button" class="drum-pad pad-tom-mid" data-drum="tomMid"><span class="pad-letter">S</span><span class="pad-name">TOM MÉDIUM</span><strong>Tom 2</strong><span class="pad-led"></span></button>
+                  <button type="button" class="drum-pad pad-open" data-drum="openhat"><span class="pad-letter">R</span><span class="pad-name">CHARLESTON OUVERT</span><strong>Open hat</strong><span class="pad-led"></span></button>
+                  <button type="button" class="drum-pad pad-kick" data-drum="kick"><span class="pad-letter">Q</span><span class="pad-name">GROSSE CAISSE</span><strong>Kick</strong><span class="pad-led"></span></button>
+                  <button type="button" class="drum-pad pad-tom-low" data-drum="tomLow"><span class="pad-letter">D</span><span class="pad-name">TOM BAS</span><strong>Floor tom</strong><span class="pad-led"></span></button>
+                </div>
+                <div class="drum-tip"><span class="drum-tip-icon">✳</span> Touche un élément du kit ou utilise <kbd>Q</kbd> à <kbd>G</kbd></div>
+              </div>
+            </div>
+
+            <section class="sequencer-panel" aria-label="Séquenceur">
+              <div class="sequencer-heading">
+                <div class="sequencer-title-wrap"><span class="sequencer-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M3 8h14M3 12h14M3 16h14M6 2.5v15m4-15v15m4-15v15"/></svg></span><div><h2>Séquenceur</h2><span class="sequencer-subtitle" id="sequencer-subtitle">Boucle · mesure 01</span></div></div>
+                <div class="sequencer-actions"><button type="button" class="text-action" id="clear-button">Effacer</button><button type="button" class="icon-button" id="pattern-menu" aria-label="Options du séquenceur" title="Options"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1"/><circle cx="10" cy="10" r="1"/><circle cx="16" cy="10" r="1"/></svg></button></div>
+              </div>
+              <div class="step-grid-wrap">
+                <div class="beat-ruler"><span></span><div class="beat-numbers"><span>1</span><span>2</span><span>3</span><span>4</span></div></div>
+                <div id="sequencer-grid" class="sequencer-grid"></div>
+              </div>
+              <div class="sequencer-footer"><span><i class="footer-dot"></i><span id="pattern-summary">4 pistes · 16 pas</span></span><span>CLIQUE SUR UN PAS POUR LE MODIFIER</span></div>
+            </section>
+            <section class="arrangement-panel" aria-label="Arrangement multipiste">
+              <div class="arrangement-heading">
+                <div class="sequencer-title-wrap"><span class="timeline-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14M3 9.5h14M3 14.5h14M5.5 3v3m5-3v3m5-3v3M5.5 8v3m5-3v3m5-3v3M5.5 13v3m5-3v3m5-3v3"/></svg></span><div><h2>Arrangement</h2><span class="arrangement-subtitle" id="arrangement-summary">Structure · 4 mesures</span></div></div>
+                <div class="arrangement-controls"><button type="button" class="remove-bar-button" id="remove-bar" title="Retirer la dernière mesure">−</button><button type="button" class="add-bar-button" id="add-bar"><span>+</span> Ajouter mesure</button></div>
+              </div>
+              <div class="arrangement-scroll"><div class="arrangement-grid" id="arrangement-grid"></div></div>
+              <div class="arrangement-footer"><span><i class="footer-dot"></i>Choisis une mesure, puis édite son motif dans le séquenceur.</span><span>CLIP : ACTIVER / COUPER</span></div>
+            </section>
+          </section>
+
+          <aside class="mixer-panel" id="mixer-panel" aria-label="Mixage et effets">
+            <div class="mixer-heading"><div><span class="eyebrow">MASTER</span><h2>Mixeur</h2></div><button type="button" class="icon-button" id="mixer-collapse" aria-label="Réduire le mixeur" aria-expanded="true" title="Réduire"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5-5 5 5M5 12l5 5 5-5"/></svg></button></div>
+            <div class="master-card"><div class="master-card-top"><span class="master-label">SORTIE MASTER</span><span class="master-value" id="master-value">−3.2 dB</span></div><div class="level-meter"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><input id="master-slider" class="range-slider master-slider" type="range" min="0" max="1" step="0.01" value="0.72" aria-label="Volume master" /><div class="range-ends"><span>−∞</span><span>0 dB</span></div></div>
+
+            <div class="mixer-section"><div class="section-title-row"><span>EFFETS</span><span class="section-line"></span><button type="button" class="fx-power active" id="fx-power" aria-label="Activer ou couper les effets" aria-pressed="true"><span></span></button></div>
+              <div class="effect-card"><div class="effect-title"><span class="effect-icon filter-icon">◒</span><span>Filtre</span><span class="effect-value" id="filter-value">12.0 kHz</span></div><input id="filter-slider" class="range-slider" type="range" min="250" max="16000" step="50" value="12000" aria-label="Fréquence du filtre"/><div class="effect-ends"><span>LOW PASS</span><span>BRIGHT</span></div></div>
+              <div class="effect-card"><div class="effect-title"><span class="effect-icon delay-icon">◴</span><span>Delay</span><span class="effect-value" id="delay-value">14%</span></div><input id="delay-slider" class="range-slider" type="range" min="0" max="0.65" step="0.01" value="0.14" aria-label="Intensité du delay"/><div class="delay-time-row"><label for="delay-sync-select">Temps</label><select id="delay-sync-select" aria-label="Synchronisation du delay au tempo"><option value="quarter">Noire · 1/4</option><option value="eighth" selected>Croche · 1/8</option><option value="dotted-eighth">Croche pointée</option><option value="sixteenth">Double croche · 1/16</option><option value="free">Libre</option></select><output id="delay-time-value">1/8 · sync</output></div><input id="delay-free-slider" class="range-slider delay-free-slider" type="range" min="0.05" max="1.4" step="0.01" value="0.32" aria-label="Temps libre du delay"/><div class="effect-ends"><span>DRY</span><span>WET</span></div></div>
+              <div class="effect-card"><div class="effect-title"><span class="effect-icon reverb-icon">∿</span><span>Reverb</span><span class="effect-value" id="reverb-value">18%</span></div><input id="reverb-slider" class="range-slider" type="range" min="0" max="0.7" step="0.01" value="0.18" aria-label="Intensité de la réverbération"/><div class="effect-ends"><span>SMALL</span><span>HALL</span></div></div>
+            </div>
+
+            <details class="mixer-section advanced-production" id="advanced-production">
+              <summary><span>CRÉATION AVANCÉE</span><span>Accordage · quantification · swing</span></summary>
+              <div class="advanced-control-grid">
+                <label>Gamme<select id="scale-select"><option value="chromatic">Chromatique</option><option value="major" selected>Majeure</option><option value="minor">Mineure</option><option value="pentatonic">Pentatonique</option></select></label>
+                <label>Tonalité<select id="root-select"><option value="0">Do</option><option value="1">Do♯</option><option value="2">Ré</option><option value="3">Ré♯</option><option value="4">Mi</option><option value="5">Fa</option><option value="6">Fa♯</option><option value="7">Sol</option><option value="8">Sol♯</option><option value="9">La</option><option value="10">La♯</option><option value="11">Si</option></select></label>
+                <label>Quantification<select id="quantize-select"><option value="1">1/16 · précise</option><option value="2">1/8</option><option value="4">1/4</option><option value="8">1/2</option></select></label>
+                <label class="swing-setting">Swing <output id="swing-value">0%</output><input id="swing-slider" type="range" min="0" max="100" step="1" value="0" aria-label="Swing du séquenceur" /></label>
+                <label class="scale-snap-control"><input id="snap-scale-checkbox" type="checkbox"/><span>Corriger les notes enregistrées vers la gamme</span></label>
+              </div>
+              <small class="advanced-hint">La gamme colore les notes conseillées. Quantification, correction tonale et swing s’appliquent aux enregistrements et à la lecture.</small>
+            </details>
+
+            <div class="mixer-section mixer-track-section"><div class="section-title-row"><span>PISTE ACTIVE</span><span class="section-line"></span><button type="button" class="track-menu" aria-label="Options de piste">···</button></div><div class="track-strip"><span class="track-icon track-icon-piano" id="track-icon">♬</span><div class="track-name-wrap"><strong id="track-name">Piano Studio</strong><small>Stéréo · 44.1 kHz</small></div><button type="button" class="mute-button" id="mute-button" aria-pressed="false" title="Couper la piste">M</button><button type="button" class="solo-button" id="solo-button" aria-pressed="false" title="Écouter la piste seule">S</button></div><div class="track-volume"><span>VOL</span><input id="track-slider" class="range-slider" type="range" min="0" max="1" step="0.01" value="0.84" aria-label="Volume de la piste"/><span id="track-value">84%</span></div><div class="pan-row"><span>PAN</span><div class="pan-control"><span>L</span><input id="pan-slider" type="range" min="-1" max="1" step="0.01" value="0" aria-label="Panoramique stéréo"/><span>R</span></div><span id="pan-value">C</span></div></div>
+            <section class="mixer-section mixer-channel-section" aria-label="Contrôles de toutes les pistes">
+              <div class="section-title-row"><span>TOUTES LES PISTES</span><span class="section-line"></span><span class="mixer-channel-note">VOL · PAN · M · S</span></div>
+              <div class="mixer-channel-strips" id="mixer-channel-strips"></div>
+            </section>
+            <div class="mixer-bottom"><span class="audio-status"><i></i> AUDIO ENGINE READY</span><span>SONORA STUDIO <b>0.1</b></span></div>
+          </aside>
+        </div>
+        <footer class="statusbar"><div><span class="status-led"></span><span id="status-message">Ton studio est prêt. Joue une note pour commencer.</span></div><span class="statusbar-right"><span>ESPACE · LECTURE / PAUSE</span><span class="status-divider"></span><span>WEB AUDIO</span><span class="status-divider"></span><span>44.1 kHz</span><span class="status-divider"></span><span>LATENCE INTERACTIVE</span></span></footer>
+      </main>
+      <main class="games-view hidden" id="games-view" aria-label="Salon arcade Sonora">
+        <section class="games-hero">
+          <div class="games-hero-copy"><span class="eyebrow">SONORA · SALLE ARCADE</span><h1>Salle <span>arcade.</span></h1><p>Sept défis musicaux, cinq instruments et trois niveaux. Choisis une borne, relève le défi ou retrouve un ami sur le même Wi‑Fi.</p></div>
+          <div class="games-hero-score"><span class="games-star-mark">✦</span><div><strong>100 points</strong><small>à décrocher sans faute</small></div></div>
+        </section>
+        <section class="game-catalog" id="game-catalog" aria-labelledby="game-catalog-title">
+          <div class="game-catalog-heading"><div><span class="eyebrow">TON PROCHAIN MORCEAU</span><h2 id="game-catalog-title">Choisis ton instrument</h2></div><span class="catalog-count" id="game-catalog-count">03 morceaux</span></div>
+          <div class="game-filters" id="game-filters" role="group" aria-label="Filtrer les morceaux par instrument">
+            <button type="button" class="game-filter-button active" data-game-filter="piano" aria-pressed="true"><span class="filter-dot piano-dot"></span>Piano</button>
+            <button type="button" class="game-filter-button" data-game-filter="guitar" aria-pressed="false"><span class="filter-dot guitar-dot"></span>Guitare</button>
+            <button type="button" class="game-filter-button" data-game-filter="drums" aria-pressed="false"><span class="filter-dot drums-dot"></span>Batterie</button>
+            <button type="button" class="game-filter-button" data-game-filter="ukulele" aria-pressed="false"><span class="filter-dot ukulele-dot"></span>Ukulélé</button>
+            <button type="button" class="game-filter-button" data-game-filter="accordion" aria-pressed="false"><span class="filter-dot accordion-dot"></span>Accordéon</button>
+          </div>
+          <section class="game-mode-library" aria-labelledby="game-mode-title">
+            <div class="game-mode-library-heading">
+              <div><span class="eyebrow">SEPT DÉFIS · SEPT UNIVERS</span><h2 id="game-mode-title">Choisis ton mini-jeu</h2></div>
+              <p id="game-mode-summary" aria-live="polite">Ouvre une pochette pour découvrir les règles et les niveaux.</p>
+            </div>
+            <div class="game-difficulty-picker" id="game-difficulty-picker" role="group" aria-label="Choisir la difficulté du mini-jeu">
+              <span>Difficulté active</span>
+              <button type="button" data-game-difficulty="relaxed" aria-pressed="false">Détente</button>
+              <button type="button" data-game-difficulty="standard" class="active" aria-pressed="true">Standard</button>
+              <button type="button" data-game-difficulty="expert" aria-pressed="false">Expert</button>
+            </div>
+            <div class="game-mode-picker" id="game-mode-picker" role="list" aria-label="Pochettes des sept mini-jeux"></div>
+          </section>
+          <section class="local-play-card" aria-labelledby="local-play-title">
+            <div class="local-play-copy"><span class="eyebrow">SUR LE MÊME WI‑FI</span><strong id="local-play-title">Jouer avec un ami</strong><small>Héberge ici, puis partage l’adresse et le code du salon.</small></div>
+            <button type="button" class="button button-outline" id="create-local-room">Créer un salon</button>
+            <label class="local-room-join"><span class="sr-only">Code du salon de ton ami</span><input id="local-room-code" maxlength="8" autocomplete="off" placeholder="CODE AMI" aria-label="Code du salon de ton ami"/><button type="button" class="button button-outline" id="join-local-room">Rejoindre</button></label>
+            <div class="local-room-info hidden" id="local-room-info" aria-live="polite"><span class="local-room-led"></span><span id="local-room-status">Connexion au salon…</span><input id="local-room-invitation" readonly aria-label="Adresse d’invitation au salon"/><button type="button" id="copy-room-address" class="local-copy-button">Copier</button><button type="button" id="leave-local-room" class="local-copy-button">Quitter</button></div>
+          </section>
+          <div class="game-song-grid" id="game-song-grid"></div>
+        </section>
+        <section class="game-play-panel hidden" id="game-play-panel" aria-live="polite">
+          <div class="game-play-heading"><button type="button" class="game-back-button" id="game-back-to-catalog"><span aria-hidden="true">←</span> Morceaux</button><div class="game-song-heading"><span class="eyebrow" id="game-song-kicker">PIANO · DÉBUTANT</span><h2 id="game-song-title">Aurore clémentine</h2></div><div class="game-heading-meta"><span id="game-song-style">Pop lumineuse</span><span class="meta-separator"></span><span id="game-song-bpm">104 BPM</span></div><button type="button" class="button button-outline game-focus-toggle" id="game-focus-toggle" aria-pressed="false" aria-label="Passer en mode concentré" title="Agrandir le mini-jeu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4M7 7 3 3m10 4 4-4M7 13l-4 4m10-4 4 4"/></svg><span>Plein écran</span></button></div>
+          <div class="game-play-layout">
+            <div class="game-play-main">
+              <div class="game-score-row">
+                <div class="game-score-box"><span>TON SCORE</span><strong><b id="game-score">0</b><small> / 100</small></strong></div>
+                <div class="game-combo-box"><span>COMBO</span><strong id="game-combo">0</strong><small>enchaînées</small></div>
+                <div class="game-progress-box"><div class="game-progress-label"><span id="game-progress-label">Morceau prêt</span><span id="game-note-count">0 / 8 notes</span></div><div class="game-progress-track"><span id="game-progress-fill"></span></div></div>
+                <div class="game-star-box" id="game-stars" aria-label="Aucune étoile"><span>★</span><span>★</span><span>★</span></div>
+              </div>
+              <div class="game-mode-hud hidden" id="game-mode-hud" aria-live="polite"></div>
+              <div class="game-stage">
+                <div class="game-prompt"><span class="game-prompt-orbit"></span><span class="game-prompt-eyebrow" id="game-prompt-state">À toi de jouer</span><strong id="game-prompt-note">Prêt ?</strong><span class="game-timing-grade" id="game-grade" aria-live="polite"></span><span id="game-prompt-detail">L’accompagnement part dès le compte à rebours.</span></div>
+                <div class="game-surface" id="game-surface" aria-label="Surface de jeu"></div>
+                <div class="game-stage-foot"><span class="game-led"></span><span id="game-input-hint">Clique, touche l’écran ou joue au clavier</span><span class="game-room-opponent hidden" id="game-room-opponent"></span><span class="game-misses" id="game-misses">0 faute</span></div>
+              </div>
+              <div class="game-result hidden" id="game-result" role="status" aria-live="polite" data-rank="C">
+                <div class="game-result-heading"><span class="eyebrow">BILAN DU MORCEAU</span><strong id="game-result-title">Bien joué !</strong><small id="game-result-copy">Tu as terminé la mélodie.</small></div>
+                <div class="game-result-details">
+                  <div><span>RANG</span><b id="game-result-rank">C</b></div>
+                  <div><span>PRÉCISION</span><b id="game-result-accuracy">0%</b></div>
+                  <div><span>COMBO MAX</span><b id="game-result-combo">0</b></div>
+                  <div><span>FAUTES</span><b id="game-result-faults">0</b></div>
+                  <div><span>RECORD LOCAL</span><b id="game-result-best">—</b></div>
+                </div>
+                <div class="game-result-actions">
+                  <button type="button" class="button button-outline" id="game-slow">Ralentir · 80%</button>
+                  <button type="button" class="button button-outline" id="game-next">Mélodie suivante</button>
+                  <button type="button" class="button button-primary" id="game-replay">Rejouer</button>
+                </div>
+              </div>
+            </div>
+            <aside class="game-coach-card"><span class="coach-icon">✳</span><span class="eyebrow">COMMENT JOUER</span><h3>La mélodie se construit avec toi</h3><p>Le halo annonce la note. Vise le temps : Parfait, Bien ou un léger décalage restent lisibles et récompensés.</p><div class="game-timing-legend"><span>±75 ms <b>Parfait</b></span><span>±160 ms <b>Bien</b></span><span>±270 ms <b>Décalé</b></span></div><div class="coach-rule"><span>♪</span><span>Une note juste rejoint l’accompagnement.</span></div><div class="coach-rule"><span>↗</span><span>Une fausse note coupe le combo, la musique continue.</span></div><div class="game-perfect"><span>★★★</span><span>3 étoiles sans faute · les records restent sur cet appareil.</span></div></aside>
+          </div>
+        </section>
+      </main>
+      <div class="game-result-overlay hidden" id="game-result-overlay" aria-hidden="true" inert>
+        <button class="game-result-scrim" type="button" id="game-result-scrim" aria-label="Fermer le bilan"></button>
+        <section class="game-result-modal" role="dialog" aria-modal="true" aria-labelledby="game-result-title" data-rank="C">
+          <button class="game-result-close" type="button" id="game-result-close" aria-label="Fermer le bilan">×</button>
+          <div class="game-result-card-content" id="game-result-card-content"></div>
+        </section>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

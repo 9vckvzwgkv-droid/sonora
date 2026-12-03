@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "Sonora — Studio musical",
+  "short_name": "Sonora",
+  "description": "Un studio musical professionnel et un salon arcade pour jouer, composer et relever des défis.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0F1115",
+  "theme_color": "#0F1115",
+  "categories": ["music", "entertainment", "games"],
+  "icons": [
+    {
+      "src": "./assets/icons/sonora-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/sonora-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/sonora-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
